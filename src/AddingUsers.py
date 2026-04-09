@@ -1,17 +1,13 @@
-from connection import Neo4jConnection
 from CreationFunctions import CreationFunctions
 
 class AddingUsers:
     def __init__(self):
-        self.connection = Neo4jConnection()
         self.creation = CreationFunctions()
 
     def close(self):
-        self.connection.close()
         self.creation.close()
 
     def populateGraph(self):
-        # ── Películas ──────────────────────────────────────────────
         movies = [
             {
                 "title": "Inception", "tmdbId": 27205,
@@ -45,47 +41,41 @@ class AddingUsers:
             },
         ]
 
-        # ── Usuarios ───────────────────────────────────────────────
         users = [
-            {"name": "Alice Gomez",   "userId": 101},
-            {"name": "Carlos Perez",  "userId": 102},
-            {"name": "Maria Lopez",   "userId": 103},
+            {"name": "Alice Gomez", "userId": 101},
+            {"name": "Carlos Perez", "userId": 102},
+            {"name": "Maria Lopez", "userId": 103},
             {"name": "Diego Ramirez", "userId": 104},
-            {"name": "Sofia Torres",  "userId": 105},
+            {"name": "Sofia Torres", "userId": 105},
         ]
 
-        # ── Ratings (cada usuario califica ≥ 2 películas) ──────────
         ratings = [
-            {"userId": 101, "movieTitle": "Inception",       "rating": 5},
-            {"userId": 101, "movieTitle": "The Dark Knight",  "rating": 4},
-            {"userId": 102, "movieTitle": "The Dark Knight",  "rating": 5},
-            {"userId": 102, "movieTitle": "Interstellar",     "rating": 4},
-            {"userId": 103, "movieTitle": "Inception",        "rating": 3},
-            {"userId": 103, "movieTitle": "Interstellar",     "rating": 5},
-            {"userId": 104, "movieTitle": "Inception",        "rating": 4},
-            {"userId": 104, "movieTitle": "The Dark Knight",  "rating": 3},
-            {"userId": 104, "movieTitle": "Interstellar",     "rating": 5},
-            {"userId": 105, "movieTitle": "The Dark Knight",  "rating": 4},
-            {"userId": 105, "movieTitle": "Interstellar",     "rating": 3},
+            {"userId": 101, "movieTitle": "Inception", "rating": 5},
+            {"userId": 101, "movieTitle": "The Dark Knight", "rating": 4},
+            {"userId": 102, "movieTitle": "The Dark Knight", "rating": 5},
+            {"userId": 102, "movieTitle": "Interstellar", "rating": 4},
+            {"userId": 103, "movieTitle": "Inception", "rating": 3},
+            {"userId": 103, "movieTitle": "Interstellar", "rating": 5},
+            {"userId": 104, "movieTitle": "Inception", "rating": 4},
+            {"userId": 104, "movieTitle": "The Dark Knight", "rating": 3},
+            {"userId": 104, "movieTitle": "Interstellar", "rating": 5},
+            {"userId": 105, "movieTitle": "The Dark Knight", "rating": 4},
+            {"userId": 105, "movieTitle": "Interstellar", "rating": 3},
         ]
 
-        # ── Insertar películas ─────────────────────────────────────
         for m in movies:
             self.creation.createMovieNode(**m)
             print(f"Película creada: {m['title']}")
 
-        # ── Insertar usuarios ──────────────────────────────────────
         for u in users:
             self.creation.createUserNode(**u)
             print(f"Usuario creado: {u['name']} (ID: {u['userId']})")
 
-        # ── Insertar ratings ───────────────────────────────────────
         for r in ratings:
             self.creation.createRatedRelation(**r)
-            print(f"Rating creado: userId={r['userId']} → {r['movieTitle']} ({r['rating']}★)")
+            print(f"Rating creado: userId={r['userId']} -> {r['movieTitle']} ({r['rating']}★)")
 
 
-# ── Ejecución ──────────────────────────────────────────────────────────
 adding_users = AddingUsers()
 try:
     adding_users.populateGraph()
